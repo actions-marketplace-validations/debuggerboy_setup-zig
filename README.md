@@ -12,14 +12,14 @@ jobs:
     name: Build and Test
     steps:
       - uses: actions/checkout@v3
-      - uses: debuggerboy/setup-zig@v1
+      - uses: debuggerboy/setup-zig@v2
       - run: zig build test
 ```
 
 
 This will automatically download Zig and install it to `PATH`.
 
-You can use `version` to set a Zig version to download. This may be a release (`0.13.0`), a specific nightly
+You can use `version` to set a Zig version to download. This may be a release (`0.17.0`), a specific nightly
 build (`0.14.0-dev.2+0884a4341`), the string `master` for the latest nightly build, or the string `latest`
 for the latest full release. It can also refer to a [Mach nominated version][mach-nominated], such as
 `2024.5.0-mach`. Finally, leaving the value empty (the default) will cause the action to attempt to resolve
@@ -27,9 +27,9 @@ the Zig version from the `minimum_zig_version` field in `build.zig.zon`, falling
 isn't possible.
 
 ```yaml
-  - uses: debuggerboy/setup-zig@v1
+  - uses: debuggerboy/setup-zig@v2
     with:
-      version: 0.13.0
+      version: 0.17.0
 ```
 
 > [!WARNING]
@@ -39,7 +39,7 @@ isn't possible.
 If you want to use one specific mirror, you can set it using the `mirror` option:
 
 ```yaml
-  - uses: debuggerboy/setup-zig@v1
+  - uses: debuggerboy/setup-zig@v2
     with:
       mirror: 'https://pkg.machengine.org/zig'
 ```
